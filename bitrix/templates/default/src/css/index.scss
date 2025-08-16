@@ -1,0 +1,18 @@
+/*!
+* ------- WARNING!
+* ------- CSS have been written in SCSS
+* ------- I'm recommend change style only in .scss, then compile it to .css, .min.css
+*
+* P.S. i have been used Gulp with npm (check package.json)
+*/
+
+@forward '@fancyapps/fancybox/dist/jquery.fancybox.min.css';
+@forward 'swiper/swiper';
+
+@forward 'scss/reset';
+@forward 'scss/base';
+
+@forward 'scss/card';
+@forward 'scss/slider-block';
+@forward 'scss/slide-content';
+

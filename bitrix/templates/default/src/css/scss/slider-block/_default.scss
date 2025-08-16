@@ -1,0 +1,166 @@
+@use '../bundle' as *;
+
+.slider-block {
+
+  // .slider-block__top
+  &__top {
+    @include grid-plus(1fr .3fr, 16px 10px);
+    margin-bottom: 32px;
+
+    @include media('<tablet') {
+      grid-template-columns: 1fr;
+      row-gap: 20px;
+    }
+
+    &-left,
+    &-right {
+      @include flex;
+
+      @include media('<tablet') {
+        justify-content: space-between;
+      }
+    }
+
+    &-left {
+      gap: 32px;
+    }
+
+    &-right {
+      gap: 20px;
+
+      @include media('>=tablet') {
+        justify-content: flex-end;
+      }
+    }
+
+    &-bottom {
+      grid-column: 1/-1;
+
+      @include media('<tablet') {
+        grid-row: 2;
+        /* parent gap + margin */
+        margin-bottom: 4px;
+      }
+    }
+
+    &-link {
+      @include font-size(14, 20);
+      align-self: flex-end;
+    }
+  }
+
+  &__title,
+  &__description {
+    margin-bottom: 0;
+  }
+
+  // .slider-block__title
+  &__title {}
+
+  // .slider-block__description
+  &__description {
+    // margin-top: 16px;
+    @include line-height(16, 24);
+
+    @include media('>=over-phone') {
+      max-width: 70%;
+    }
+  }
+
+  // .slider-block__pagination
+  &__pagination {
+    padding: .5rem 0;
+    width: auto;
+  }
+
+  // .slider-block__arrows
+  &__arrows {
+    @include flex($gap: 16px, $ai: center);
+  }
+
+  // .slider-block__arrow
+  &__arrow {
+
+    .slider-block__arrows & {
+      margin-top: 0;
+    }
+
+    &_prev {}
+
+    &_next {}
+  }
+
+  // .slider-block__slides
+  &__slides {
+    align-items: center;
+  }
+
+  // .slider-block__slide
+  &__slide {
+    &_gray {
+      padding: 32px 24px;
+      background-color: $gray-color-3;
+      border-radius: 10px;
+
+      @include media('<tablet') {
+        padding: 20px 24px;
+      }
+    }
+  }
+
+  // .slider-block__img
+  &__img {
+    text-align: center;
+    position: relative;
+
+    &_zoom {
+      cursor: zoom-in;
+    }
+
+    img {
+      // width: auto;
+    }
+  }
+
+  // .slider-block__only-img
+  &__only-img {
+    object-fit: contain;
+
+    @include media('<tablet') {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  // .slider-block__bottom
+  &__bottom {
+    margin-top: 32px;
+    @include flex($jc: center, $gap: 10px);
+
+    // .slider-block__bottom-link
+    &-link {
+      font-weight: 700;
+    }
+  }
+
+  // .slider-block[data-slider-on-mobile-off=true]
+  &[data-slider-on-mobile-off=true] {
+    @include media('<over-phone') {
+      .slider-block__top-right {
+        display: none;
+      }
+
+      .slider-block__slides {
+        display: block;
+      }
+
+      .slider-block__slide:not(:last-child) {
+        margin-bottom: 32px;
+      }
+
+      .swiper-lazy-preloader {
+        display: none;
+      }
+    }
+  }
+}

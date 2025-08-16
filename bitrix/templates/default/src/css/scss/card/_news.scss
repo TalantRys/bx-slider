@@ -1,0 +1,72 @@
+@use '../vars' as v;
+@use '../mixins' as m;
+
+.news-card {
+  @include m.flex(column);
+  $news-gap: 20px;
+
+  a,
+  a:hover,
+  a:focus {
+    text-decoration: none; //bootstrap clear
+  }
+
+  // .card__top
+  &__top {
+    position: relative;
+    margin-bottom: 16px;
+  }
+
+  &__date {
+    font-family: 'PT Sans';
+    color: #3B3B3B;
+    left: 12px;
+    bottom: 12px;
+    @include m.line-height(14, 18);
+  }
+
+  // .card__img
+  &__img {
+    height: 230px;
+
+    img {
+      border-radius: 10px;
+    }
+  }
+
+  // .news-card__truncate-wrapper
+  &__truncate-wrapper {
+    position: relative;
+    height: 48px;
+    overflow-y: hidden;
+
+    @include m.media('<over-phone') {
+      height: auto;
+      max-height: 48px;
+    }
+
+    &:after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 100px;
+      height: 24px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, #FFFFFF 91.45%);
+    }
+  }
+
+  // .card__name
+  &__name {
+    // font-family: 'PT Sans';
+    font-weight: 700;
+    color: #3B3B3B;
+    @include m.font-size(18, 24);
+  }
+
+  // .card__bottom
+
+  &__bottom {
+    @include m.flex($gap: $news-gap);
+  }
+}

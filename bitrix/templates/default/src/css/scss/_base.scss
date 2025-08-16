@@ -1,0 +1,501 @@
+@use 'vars' as v;
+@use 'mixins' as m;
+@use 'functions' as f;
+@use 'sass:list';
+
+body {
+  @include m.media('<over-tablet') {
+    &::before {
+      content: '';
+      inset: 0;
+      /* lower then .header */
+      z-index: 9;
+      position: fixed;
+      background-color: rgba(0, 0, 0, 0.3);
+      transition: opacity .3s ease, visibility .3s ease;
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    &._opened {
+      overflow: hidden;
+
+      &::before {
+        opacity: 1;
+        visibility: visible;
+      }
+    }
+  }
+}
+
+.main-title {
+  font-weight: 700;
+  font-size: clamp(24px, 6vw, 32px);
+  @include m.line-height(32, 38);
+  padding: 0;
+  text-transform: uppercase;
+  margin-bottom: clamp(24px, 6vw, 52px);
+
+  @include m.media('<tablet') {
+    @include m.line-height(24, 32);
+  }
+}
+
+.img-wrapper {
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.icon {
+  display: inline-block;
+  width: 1.5rem;
+  height: 1.5rem;
+  stroke: currentColor;
+  fill: currentColor;
+  stroke-width: 0;
+}
+
+.logo {
+  margin-top: 0;
+  display: block;
+  margin-bottom: 0;
+  margin-left: 0px;
+
+  @media (max-width: 768px) {
+    img {
+      margin: 0 auto;
+    }
+  }
+}
+
+.truncate-wrapper {
+  position: relative;
+  height: 32px;
+  overflow: hidden;
+
+  &:after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100px;
+    height: 100%;
+    // background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, #FFFFFF 91.45%);
+    background: linear-gradient(270deg, #FFFFFF 10.59%, rgba(255, 255, 255, 0) 100%);
+  }
+}
+
+.bold-blue {
+  font-weight: bold;
+  color: v.$blue-color;
+  text-decoration: none;
+}
+
+.bg-blur-absolute {
+  position: absolute;
+  z-index: 2;
+  // top: 8px;
+  // right: 8px;
+  @include m.button(4px 16px, 14);
+  background-color: rgba(255, 255, 255, 0.322);
+  backdrop-filter: blur(4px);
+}
+
+.btn {
+
+  &-normal,
+  &-invert,
+  &-large {
+    @include m.button;
+    border: 1px solid v.$blue-color;
+    position: relative;
+    color: v.$blue-color;
+
+    @media (any-hover: hover) {
+      top: 0;
+
+      &:not(.no-hover):hover {
+        text-decoration: none;
+        top: -3px;
+      }
+    }
+  }
+
+  &-large {
+    padding-left: 55px;
+    padding-right: 55px;
+
+    &.btn-invert {
+      padding-left: 71px;
+      padding-right: 71px;
+    }
+
+    @include m.media('>=phone') {
+      padding-top: 15px;
+      padding-bottom: 15px;
+    }
+  }
+
+  &-invert {
+    background: v.$blue-color;
+    color: #fff;
+
+    &:hover,
+    &:focus {
+      // bootstrap a:* fix
+      color: #fff;
+    }
+  }
+
+  &-icon {
+    @include m.button(8px);
+    width: f.rem(38);
+    height: f.rem(38);
+  }
+
+  @include m.media('<phone') {
+
+    &-normal,
+    &-invert {
+      padding-left: 15px;
+      padding-right: 15px;
+    }
+
+    &-icon {
+      padding: 4px;
+      width: f.rem(32);
+      height: f.rem(32);
+    }
+  }
+}
+
+.flex {
+  @include m.flex($gap: 20px);
+  $mods: start, end, space-between, center;
+
+  &.row {
+
+    &::before,
+    &::after {
+      content: unset;
+    }
+  }
+
+  &.j {
+    @each $mod in $mods {
+      &-#{$mod} {
+        justify-content: $mod;
+      }
+    }
+  }
+
+  &.a {
+    @each $mod in $mods {
+      &-#{$mod} {
+        align-items: $mod;
+      }
+    }
+  }
+}
+
+.grid {
+  @for $i from 1 through 12 {
+    &-#{$i} {
+      @include m.grid($i, 1fr, list.nth(v.$gap, 1) list.nth(v.$gap, 4));
+    }
+  }
+}
+
+.bg-gray {
+
+  &-1,
+  &-2 {
+    border-radius: list.nth(v.$bradius, 1);
+  }
+
+  &-1 {
+    background-color: v.$gray-color-3;
+  }
+
+  &-2 {
+    background-color: v.$gray-color-5;
+  }
+}
+
+/* .full-width {
+  left: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  max-width: 100vw;
+  position: relative;
+  right: 50%;
+  width: 100vw;
+} */
+
+.container {
+  padding-left: 16px;
+  padding-right: 16px;
+
+  // remove bootstrap
+  &::before,
+  &::after {
+    content: unset;
+  }
+}
+
+.content {
+  padding-top: f.rem(30);
+  padding-bottom: 5rem;
+
+  &.main-content {
+    padding-top: 0;
+  }
+
+  // .content__container
+  &__container {}
+
+  // .content__wrapper
+  &__wrapper {
+    @include m.flex(column-reverse);
+
+    @include m.media('>=tablet') {
+      flex-direction: row-reverse;
+    }
+  }
+
+  // .content__main
+  &__main {}
+
+  // .content__aside
+  &__aside {}
+
+  @include m.media('<over-tablet') {
+    padding-bottom: 3.5rem;
+  }
+
+  @include m.media('<tablet') {
+    /* padding-bottom: clamp(f.rem(32), 8vw, 3.5rem); */
+    padding-bottom: 0;
+  }
+}
+
+.section {
+  padding: 5rem 0;
+
+  &:first-of-type {
+    padding-top: 10rem;
+  }
+
+  &:last-of-type {
+    padding-bottom: 0;
+  }
+
+  &__inner {
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+  }
+
+  &_bg_gray {
+
+    .section__inner {
+      background-color: v.$gray-color-3;
+    }
+
+    .swiper-button-prev,
+    .swiper-button-next {
+      background-color: #fff;
+    }
+  }
+
+  @include m.media('<over-tablet') {
+    padding: 3.5rem 0;
+
+    &:first-of-type {
+      padding-top: 5rem;
+    }
+  }
+
+  @include m.media('<tablet') {
+    padding: clamp(f.rem(32), 8vw, 3.5rem) 0;
+
+    &:first-of-type {
+      padding-top: clamp(f.rem(64), 11vw, 5rem);
+    }
+
+    &__inner {
+      padding-top: clamp(f.rem(32), 8vw, 3.5rem);
+      padding-bottom: clamp(f.rem(32), 8vw, 3.5rem);
+    }
+  }
+}
+
+.itb-modal {
+  /* used with fancybox */
+  display: none;
+  color: v.$gray-color-1;
+  @include m.line-height(16, 24);
+  max-width: 944px;
+
+  &.fancybox-content {
+    padding: f.rem(48) f.rem(32) f.rem(32);
+  }
+
+  &__title {
+    @include m.title(24, 32);
+    margin-bottom: 24px;
+  }
+}
+
+.tab-content {
+  margin: 32px 0;
+}
+
+.nav-tabs {
+  &+.tab-content {}
+
+  &.itb-nav-tabs {
+    border-bottom: none;
+    border-radius: 5px;
+    overflow: hidden;
+    display: flex;
+
+    >li {
+      width: 100%;
+
+      >a {
+        @include m.font-size(14);
+        text-align: center;
+        background-color: v.$gray-color-3;
+        color: v.$gray-color-2;
+        margin-right: 0;
+
+        padding: {
+          top: 12px;
+          bottom: 12px;
+        }
+
+        ;
+        border: 1px solid transparent;
+        border-radius: 0;
+
+        &:hover,
+        &:focus {
+          background-color: v.$blue-color;
+          color: #fff;
+        }
+      }
+
+      // Active state, and its :hover to override normal :hover
+      &.active>a {
+
+        &,
+        &:hover,
+        &:focus {
+          background-color: v.$blue-color;
+          color: #fff;
+          // border: none;
+        }
+      }
+    }
+  }
+}
+
+
+
+/* -----Swiper */
+.swiper {
+  --swiper-navigation-size: 32px;
+
+  &-button-prev,
+  &-button-next {
+    position: static;
+    height: var(--swiper-navigation-size);
+    width: var(--swiper-navigation-size);
+    background-color: v.$gray-color-3;
+    border-radius: 100%;
+
+    &::after {
+      content: unset;
+    }
+
+    svg {
+      fill: #AAA;
+    }
+
+    &:hover svg {
+      fill: v.$blue-color;
+    }
+  }
+
+  &-button-prev {}
+
+
+  &-button-next {
+    svg {
+      transform: rotate(180deg);
+    }
+  }
+
+  &-pagination {
+    font-family: 'Arial', serif;
+    position: static;
+    padding: 5% 0;
+
+    &-total {
+      color: v.$gray-color-4;
+    }
+  }
+
+  &-wrapper {}
+
+  &-slide {}
+
+  &-lazy-preloader {}
+}
+
+/* -----Swiper end */
+
+/* -----Fancybox v3 */
+.fancybox {
+
+  &-container {}
+
+  &-active {
+    .bx-touch &:not(.compensate-for-scrollbar) {
+      overflow: hidden;
+    }
+  }
+
+  &-slide {
+    &--html {
+      padding: 16px;
+
+      .fancybox-close-small {
+        padding: 0;
+        color: v.$gray-color-2;
+        @include m.one-value-props(16px, top, right);
+        @include m.one-value-props(24px, width, height);
+
+        @include m.media('>=over-phone') {
+          @include m.one-value-props(21px, top, right);
+          @include m.one-value-props(30px, width, height);
+        }
+      }
+    }
+  }
+
+  &-content {
+    border-radius: 10px;
+    padding: f.rem(32) f.rem(16);
+
+    @include m.media('>=over-phone') {
+      padding: f.rem(48) f.rem(24) f.rem(32);
+    }
+  }
+}
+
+/* -----Fancybox v3 end */

@@ -1,0 +1,234 @@
+@use '../vars' as v;
+@use '../mixins' as m;
+@use '../functions' as f;
+@use 'sass:map';
+@use 'sass:color';
+
+.slide-content {
+  --slide-dark-color: #{v.$dark-color};
+  --slide-blue-color: #{v.$blue-color};
+  --slide-title-color: #{v.$blue-color-3};
+  --slide-button-color: #{v.$blue-color-2};
+  --slide-white-color: #fff;
+  position: relative;
+  z-index: 6;
+  height: inherit;
+  color: var(--slide-dark-color);
+  margin: 0 auto;
+  padding: 32px 16px;
+
+  @include m.flex(row, '', flex-start);
+
+  // .slide-content_dark
+  &_dark {
+    --slide-dark-color: #fff;
+    --slide-button-color: #fff;
+    --slide-blue-color: #fff;
+    --slide-title-color: #fff;
+    --slide-white-color: #{v.$blue-color};
+  }
+
+  @include m.media('>=tablet') {
+    padding: 0 50px;
+    width: 820px;
+  }
+
+  @include m.media('>=over-tablet') {
+    padding: 0 70px;
+    width: 1080px;
+  }
+
+  @include m.media('>=desktop') {
+    padding: 0 70px;
+    width: 1280px;
+  }
+
+  @include m.media('>=over-desktop') {
+    // break bootstrap container
+    padding: 0 20vw;
+    width: 100%;
+    align-items: center;
+  }
+
+  @include m.media('>=tablet', '<over-tablet') {
+    align-items: center;
+  }
+
+  // .slide-content__wrapper 
+  &__wrapper {
+    width: 100%;
+
+    @include m.media('>=tablet') {
+      max-width: 47%;
+    }
+
+    @include m.media('>=over-tablet') {
+      max-width: 492px;
+    }
+
+    @include m.media('>=over-tablet', '<over-desktop') {
+      margin-top: f.rem(98);
+    }
+  }
+
+  // .slide-content__top
+  &__top {
+    font-family: Arial, sans-serif;
+    @include m.font-size(12, 20);
+
+    @include m.media('<tablet') {
+      font-size: clamp(12px, 3.3vw, 24px);
+    }
+
+    @include m.media('>=over-tablet') {
+      @include m.font-size(18, 20);
+    }
+  }
+
+  // .slide-content__plank
+  &__plank {
+    display: inline-block;
+    background-color: var(--slide-blue-color);
+    color: var(--slide-white-color);
+    border-radius: f.rem(48);
+    padding: 2px 10px;
+    margin-left: 3px;
+
+    @include m.media('>=over-tablet') {
+      padding: 6px 16px 8px;
+      margin-left: 12px;
+    }
+  }
+
+  &__title,
+  &__subtitle {
+    color: var(--slide-title-color);
+  }
+
+  // .slide-content__title
+  &__title {
+    margin-top: 16px;
+    @include m.font-size(34, 38, 700);
+
+    @include m.media('<tablet') {
+      font-size: clamp(34px, 6.3vw, 46px);
+    }
+
+    @include m.media('>=over-tablet') {
+      margin-top: 35px;
+      @include m.font-size(58, 60);
+    }
+  }
+
+  // .slide-content__subtitle
+  &__subtitle {
+    margin-top: 2px;
+    @include m.font-size(34, 38);
+
+    @include m.media('<tablet') {
+      font-size: clamp(34px, 6.3vw, 46px);
+    }
+
+    @include m.media('>=over-tablet') {
+      margin-top: 8px;
+      @include m.font-size(52, 60);
+    }
+  }
+
+  // .slide-content__desc
+  &__desc {
+    margin-top: 20px;
+    @include m.font-size(16, 24);
+
+    @include m.media('<tablet') {
+      font-size: clamp(16px, 3.6vw, 26px);
+    }
+
+    @include m.media('>=over-tablet') {
+      margin-top: 28px;
+      @include m.font-size(20, 32);
+    }
+
+    >:not(:last-child),
+    ul li:not(:last-child) {
+      margin-bottom: 4px;
+
+      @include m.media('>=over-tablet') {
+        margin-bottom: 8px;
+      }
+    }
+
+    ul {
+      li {
+        padding-left: 24px + 8px;
+        position: relative;
+
+        &::before {
+          content: '';
+          position: absolute;
+          left: 0;
+          top: 0;
+          display: block;
+          border-radius: 100%;
+          background-color: var(--slide-blue-color);
+          width: 8px;
+          height: 8px;
+          margin: 8px;
+        }
+
+        @include m.media('>=over-tablet') {
+          padding-left: 32px + 12px;
+
+          &::before {
+            width: 12px;
+            height: 12px;
+            margin: 10px;
+          }
+        }
+      }
+    }
+  }
+
+  // .slide-content__bottom
+  &__bottom {
+    margin-top: 32px;
+    @include m.flex($ai: center, $gap: 12px);
+
+    @include m.media('>=over-tablet') {
+      gap: 32px;
+      margin-top: 56px;
+    }
+  }
+
+  // .slide-content__link
+  &__link {
+    padding-left: 10px;
+    padding-right: 10px;
+    flex-grow: 1;
+
+    @include m.media('<tablet') {
+      font-size: clamp(14px, 2.4vw, 18px);
+    }
+
+    @include m.media('>=over-phone') {
+      flex-grow: 0;
+
+      padding: {
+        left: 24px;
+        right: 24px;
+      }
+    }
+
+    &.btn-normal {
+      color: var(--slide-button-color);
+      border-color: var(--slide-button-color);
+    }
+
+    @include m.media('>=over-tablet') {
+      padding: {
+        left: 38px;
+        right: 38px;
+      }
+    }
+  }
+}
